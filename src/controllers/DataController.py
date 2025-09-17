@@ -42,6 +42,6 @@ class DataController(BaseController):
         return new_file_path, final_key + "_" + cleaned_file_name
 
     def get_clean_filename(self, original_filename: str):
-        cleaned_txt = re.sub(r'[^\w]', '', original_filename.strip())
+        cleaned_txt = re.sub(r'[^\w.]', '', original_filename.strip())
         cleaned_txt = cleaned_txt.replace(" ", "_")
         return cleaned_txt
