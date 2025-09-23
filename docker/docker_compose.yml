@@ -1,0 +1,19 @@
+services: # docker services
+  mongodb: # name of service
+    image: mongo:7-jammy # download mongo version 7
+    container_name: mongodb # name of the conatiner
+
+    ports:
+      - "27007:27017" # change default port
+
+    volumes:
+      - ./mongodb:/data/db # save data in mongodb folder
+
+    networks:
+      - backend # connect docker with network backend
+
+    restart: always # if fail in run do auto restart
+    
+    
+networks:
+  backend: 
