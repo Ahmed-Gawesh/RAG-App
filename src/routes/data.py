@@ -10,6 +10,9 @@ from .schemas.data import ProcessRequest
 from models.ProjectModel import ProjectModel
 from models.db_schemas.data_chunk import DataChunk
 from models.ChunkModel import ChunkModel
+from models.AssetModel import AssetModel
+from models.db_schemas.assets import Asset
+from models import AssetTypeEnums
 
 logger = logging.getLogger('uvicorn.error')
 
@@ -50,9 +53,22 @@ async def upload_data(request: Request, project_id: str, file: UploadFile,
             content={"signal": signal_res}, 
                         status_code=status.HTTP_400_BAD_REQUEST)
      
+    asset_model = await AssetModel.create_instance(
+        db_client= request.app.db_client
+    )
+
+    asset_schema = Asset(
+        asset_project_id = project.id, 
+        asset_type = AssetTypeEnums.FILE.value,
+        asset_name = file_id,
+        asset_size = os.path.getsize(file_path)
+    )
+
+    asset_record = await asset_model.create_asset(asset=asset_schema)
+
     return JSONResponse(
             content={"signal": ResponseSignal.FILE_UPLOAD_SUCCESS.value,
-                    "File_Id": file_id,
+                    "File_Id": str(asset_record.id),
                     } 
                 ) 
 

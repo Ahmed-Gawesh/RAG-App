@@ -28,14 +28,10 @@ class ProjectModel(BaseDataModel):
                 )
 
     async def create_project(self, project: Project):
-        try:
-            res = await self.collection.insert_one(project.dict(by_alias=True, exclude_unset=True))
-            project.id = res.inserted_id
-            return project
-        except Exception as e:
-            # Add your logging logic here
-            print(f"Error creating project: {e}")
-            return None # Or raise a custom exception
+            
+        res = await self.collection.insert_one(project.dict(by_alias=True, exclude_unset=True))
+        project.id = res.inserted_id
+        return project
 
     async def get_or_create_project(self, project_id: str):
         
