@@ -24,7 +24,7 @@ class ProcessController(BaseController):
             file_id
         )
         if not os.path.exists(file_path):
-            raise FileNotFoundError(f" the file not exisit : {file_path}")
+            return None
         
         if file_ext == ProcessingEnums.TXT.value:
             return TextLoader(file_path= file_path, encoding="utf-8")
@@ -38,7 +38,10 @@ class ProcessController(BaseController):
     def get_content_file(self, file_id:str):
 
         loader = self.get_load_file(file_id=file_id)
-        return loader.load()
+        if loader:
+            return loader.load()
+        
+        return None
     
     # processing
     def get_process_file(self,file_id:str, file_content:list, 
